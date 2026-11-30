@@ -1,0 +1,35 @@
+{
+  "target": "OMA.R_PierceBirkhoff_pierce_birkhoff_conjecture_dim_two_R1.H1",
+  "theorem": "OMA.disproof",
+  "polarity": "disproof",
+  "exit_code": 0,
+  "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "parent_git_blob": "58a496c3d3b934c89da01fa9616eebbc7c56e641",
+  "axioms": {
+    "OMA.disproof": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PierceCounterexample.parabola_difference": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PierceCounterexample.no_separator": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "source_sha256": {
+    "PierceFalseStep.lean": "73905fae9e244f2e893c33a90ba4cd9d216c7d46326efefb04d76892e8a41401",
+    "Audit.lean": "061041529c3bc6bde7261fa40996efab3954144db2a6f22a4ba4819cf9a44d3e",
+    "OMAReductions/R_PierceBirkhoff_pierce_birkhoff_conjecture_dim_two_R1.lean": "da5faa61b5985ab42c7a86b7bd5da5743d36c673f633cec65e7f6e39259e44c5"
+  },
+  "warnings": 0,
+  "rechecked_at_utc": "2026-11-30T06:30:44.281381+00:00",
+  "scope": "Local kernel verification of a false reduction hypothesis; not platform acceptance or a refutation of the original Pierce-Birkhoff theorem."
+}
