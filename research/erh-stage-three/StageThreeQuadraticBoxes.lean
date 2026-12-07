@@ -1,5 +1,6 @@
 import StageThreeQuadraticAnalytic
 import StageThreeRationalBoxes
+import StageThreeRatioBoxes
 
 /-! Exact Taylor jets and outward intervals for the finite periodic approximation. -/
 noncomputable section
@@ -106,6 +107,40 @@ theorem periodicBox_sound {q : ℕ} [NeZero q] (N : ℕ) (v : ℕ → ℤ)
   · apply sums_sound
     exact fun r _ => scaleBy_sound (enc_integer _) (approximationBox_sound (first_pos r) (NeZero.pos q) N)
 
+/- The inner sum can be replayed once per coefficient and reused in every convolution. -/
+
+def periodicSumWith (logs : ℕ → Box) (q N : ℕ) (v : ℕ → ℤ) : BSeries :=
+  sums (fun r => if v r = 0 then constant (integer 0)
+    else scaleBy (integer (v r)) (StageThreeRatioBoxes.approximationBoxWith logs (first q r) q N)) q
+
+def periodicBoxWith (logs : ℕ → Box) (q N : ℕ) (v : ℕ → ℤ) : BSeries :=
+  times (StageThreeRatioBoxes.coeffBox (logs q) q 1 2) (periodicSumWith logs q N v)
+
+theorem periodicBoxWith_sound {q : ℕ} [NeZero q] (N : ℕ) (v : ℕ → ℤ)
+    (χ : ZMod q → ℂ) (hv : ∀ r < q, χ (r : ZMod q) = v r)
+    {logs : ℕ → Box}
+    (hl : ∀ m, 0 < m → m ≤ (N+1)*q → StageThreeFixed.Contains (logs m) (Real.log m)) :
+    Sound (periodicBoxWith logs q N v) (jet 2 (approximationPeriodic χ N)) := by
+  rw [periodic_jet N v χ hv]
+  unfold periodicBoxWith periodicJet
+  apply times_sound
+  · have hq : q ≤ (N+1)*q := by nlinarith
+    simpa using StageThreeRatioBoxes.coeffBox_sound (a := q) (b := 1)
+      (NeZero.pos q) (by decide) (by simpa using hl q (NeZero.pos q) hq) 2
+  · unfold periodicSumWith
+    apply sums_sound
+    intro r hr
+    split_ifs with h
+    · simpa only [h, Int.cast_zero, map_zero, zero_mul] using constant_sound (enc_integer 0)
+    · apply scaleBy_sound (enc_integer _)
+      apply StageThreeRatioBoxes.approximationBoxWith_sound (first_pos r) (NeZero.pos q) N
+      intro m hm hb
+      refine hl m hm (hb.trans (max_le ?_ ?_))
+      · nlinarith
+      · have hfirst : first q r ≤ q := by unfold first; split_ifs <;> omega
+        rw [Nat.add_mul, one_mul]
+        omega
+
 /-- The same root-exclusion fit can use any checked enclosure of the finite approximant's jet. -/
 theorem fit_of_near {q : ℕ} [NeZero q] (χ : ZMod q → ℂ) (hχ : ∀ r, ‖χ r‖ ≤ 1)
     (K : Type) [Field K] [NumberField K] (hk : Module.finrank ℚ K = 2)
@@ -149,5 +184,6 @@ theorem quadraticBox_sound {q : ℕ} [NeZero q] (χ : ZMod q → ℂ)
 end OMA.StageThreeQuadraticBoxes
 
 #print axioms OMA.StageThreeQuadraticBoxes.periodicBox_sound
+#print axioms OMA.StageThreeQuadraticBoxes.periodicBoxWith_sound
 #print axioms OMA.StageThreeQuadraticBoxes.fit_of_near
 #print axioms OMA.StageThreeQuadraticBoxes.quadraticBox_sound

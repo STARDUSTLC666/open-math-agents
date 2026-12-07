@@ -80,7 +80,11 @@ python -B stage_three_contour.py --rebuild
 
 `StageThreeRationalReplay.checked_near` replays 513 logarithm intervals and all 27 rational coefficient checks. It applies a single outward rounding to each normalized logarithm power, including the denominator, before evaluating the remaining Taylor operations. Together with the analytic error bound, this proves `StageThreeRationalReplay.rational_pass`, the unconditional closed-disk root exclusion for the rational row.
 
-`StageThreeQuadraticBoxes` proves how to evaluate the periodic approximant's Taylor series and convert checked coefficient enclosures to a root-exclusion budget. `StageThreeOldQuadratics` identifies the Dirichlet factors in seven rows of the larger census by transporting the stage-two ideal counts along explicit polynomial translations. `StageThreeRatioBoxes` extends the tighter rounding to positive rational bases. The quadratic coefficient comparisons and the cubic analytic enclosures remain open in Lean, as does the full `stage 3 4` theorem.
+`StageThreeQuadraticBoxes` proves how to evaluate the periodic approximant's Taylor series and convert checked coefficient enclosures to a root-exclusion budget. `StageThreeOldQuadratics` transports the seven stage-two ideal counts along explicit polynomial translations. `StageThreeQuadraticPass.seven_pass` proves closed-disk root exclusion for all seven of those quadratic fields. Lean replays 6,656 logarithm intervals in thirteen blocks, then checks all 189 scaled coefficients against the inverse test centers.
+
+`StageThreeExtraQuadraticOrders` proves the integral bases for the four new discriminants −11, 13, 17 and 21. `StageThreeExtraQuadratics.counts` identifies their Dirichlet factors by counting ideals at every prime power. Their coefficient comparisons are still needed.
+
+`StageThreeCompletion` constructs the entire completed zeta function with a functional equation and polynomial bounds on vertical strips. `StageThreeGaussian` checks Gaussian decay and shifts without a crossed pole. `StageThreeCauchyPole.gaussian_identity` proves the right contour representation by accounting for the pole at the evaluation point and reflecting the left contour. For the cubic fields the finite sum and quadrature errors and the final coefficient comparisons are still needed in Lean. The full `stage 3 4` theorem remains open.
 
 Rebuild the pinned [stage-two source package](../erh-stage-two/) first. Put its compiled source directory and the exact formal-conjectures environment on `LEAN_PATH`, then compile the following modules in the listed order with Lean 4.33.1. Include the current directory on `LEAN_PATH`.
 
@@ -116,8 +120,31 @@ StageThreeRationalData
 StageThreeRationalReplay
 StageThreeQuadraticBoxes
 StageThreeOldQuadratics
+StageThreeQuadraticLogData
+StageThreeQuadraticLog0 through StageThreeQuadraticLog12
+StageThreeQuadraticReplay
+StageThreeQuadraticNeg3
+StageThreeQuadraticNeg4
+StageThreeQuadraticPos5
+StageThreeQuadraticNeg7
+StageThreeQuadraticNeg8
+StageThreeQuadraticPos8
+StageThreeQuadraticPos12
+StageThreeQuadraticPass
+StageThreeExtraQuadraticOrders
+StageThreeExtraQuadraticSymbols
+StageThreeExtraQuadratics
+StageThreeCompletion
+StageThreeGaussian
+StageThreeCauchyPole
 ```
 
-Run `lean -o Module.olean Module.lean` for each module. The logs list the axioms of the exported claims. They use only `propext`, `Classical.choice` and `Quot.sound`. Run `python -I -S -B emit_stage_three.py --check` to compare the census and inverse modules with the public input tables, and `python -I -S -B emit_stage_three_rational.py --check` to reproduce the rational checkpoints.
+Run `lean -o Module.olean Module.lean` for each module. `StageThreeCompletion` imports `DedekindThetaAudit` from the stage-two source archive, so build that dependency first. The logs list the axioms of the exported claims. They use only `propext`, `Classical.choice` and `Quot.sound`. Run the following generator checks to reproduce the recorded checkpoints.
+
+```text
+python -I -S -B emit_stage_three.py --check
+python -I -S -B emit_stage_three_rational.py --check
+python -I -S -B emit_stage_three_quadratics.py --check
+```
 
 References: [Dedekind zeta functional equation and order](https://arxiv.org/abs/2009.11886); [Trefethen and Weideman, *The Exponentially Convergent Trapezoidal Rule*](https://doi.org/10.1137/130932132); [FLINT complex ball arithmetic](https://flintlib.org/doc/acb.html).

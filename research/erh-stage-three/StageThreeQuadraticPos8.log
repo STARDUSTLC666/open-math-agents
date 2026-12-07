@@ -1,0 +1,6 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+E:\公益站\output\desk-20261202\erh-presentation-tests\StageThreeQuadraticPos8.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+'OMA.StageThreeQuadraticPos8.pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit: 0

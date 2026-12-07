@@ -187,6 +187,12 @@ private theorem checkedInputs_eq : checkedInputs = inputs := by
       rwa [table_size, ← not_lt]
     simp only [checkedInputs, hnone, Option.getD_none]
 
+theorem inputs_sound : Sound checkedInputs
+    (StageThreeTaylor.jet 2 (StageThreeRationalAnalytic.approximation 1 512)) := by
+  rw [StageThreeFiniteTaylor.jet_approximation (by norm_num : 0 < (1:ℝ)) 512,
+    checkedInputs_eq, inputs]
+  exact inputBoxes_sound log_sound
+
 theorem approximant_sound :
     Sound approximant (StageThreeTaylor.jet 0 StageThreeRationalAnalytic.rationalApprox) := by
   have ha := StageThreeRationalAnalytic.approximation_analytic (a := 1) (by norm_num)
@@ -238,6 +244,7 @@ theorem rational_pass : OMA.LocalRootCriterion.Pass ℚ (3/4) 4 := by
 
 end OMA.StageThreeRationalReplay
 
+#print axioms OMA.StageThreeRationalReplay.inputs_sound
 #print axioms OMA.StageThreeRationalReplay.checked_near
 #print axioms OMA.StageThreeRationalReplay.rational_fit
 #print axioms OMA.StageThreeRationalReplay.rational_pass

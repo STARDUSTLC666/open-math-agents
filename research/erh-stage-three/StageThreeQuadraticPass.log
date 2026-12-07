@@ -1,0 +1,11 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'OMA.StageThreeQuadraticPass.log_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.StageThreeQuadraticPass.neg3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.StageThreeQuadraticPass.neg4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.StageThreeQuadraticPass.pos5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.StageThreeQuadraticPass.neg7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.StageThreeQuadraticPass.neg8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.StageThreeQuadraticPass.pos8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.StageThreeQuadraticPass.pos12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.StageThreeQuadraticPass.seven_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit: 0
