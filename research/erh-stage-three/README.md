@@ -66,6 +66,8 @@ python -B stage_three_contour.py --rebuild
 
 ## Lean verification
 
+The cubic coefficient-error milestone is conditional on `mass K 2 <= 8`. `StageThreeCubicDiscriminant` checks degree three and absolute field discriminant at most 823 for each of the 56 cubic representatives. `StageThreeCubicBounds.xi_error_bound` bounds the grid approximation error by `2^-120` uniformly on the unit disk under that mass hypothesis. `StageThreeCubicCoefficients.xi_coeff_error` transfers the bound to each Taylor coefficient, and `StageThreeCubicNumerics.model_xi_coeff_error` combines these results for every cubic representative. `StageThreeCubicIdealCount.prime_power_count_le` separately bounds the number of ideals of norm `p^e` by `multichoose 3 e` for every field of degree at most three. The global mass bound, finite sample enclosures and final cubic coefficient comparisons remain unfinished; closed-disk root exclusion is still proved for 12 of 68 representatives.
+
 `StageThreeCoverage.cover` proves that every monic irreducible equation in the integer box is represented by one of the 68 listed fields. The kernel checks 399 entries across degrees 1 through 3. A table entry gives either an integer root of an equation of degree at least two or an explicit generator image in a representative of equal degree. The theorem checks all 266 images and closes the degree-zero case separately. All 68 representative polynomials are proved irreducible. Pairwise distinction of the representatives is established by the external signatures described above.
 
 `StageThreeInverseChecks.checked` verifies the residual bounds of all 68 inverses using integer convolution. The generated rows use intervals of width `2^-32` and dyadic inverse coefficients with denominator `2^48`. The generator checks that each published analytic enclosure fits inside the new interval. The Lean theorem `StageThreeConditional.stage_of_intervals` takes only the Taylor coefficient intervals as input and concludes `OMA.PresentationTests.stage 3 4`. Given the same intervals, `remaining_after_four` reduces the cofinal root-exclusion problem to the tail `B >= 4`.
@@ -86,7 +88,7 @@ python -B stage_three_contour.py --rebuild
 
 `StageThreeCompletion` constructs the entire completed zeta function with a functional equation and polynomial bounds on vertical strips. `StageThreeGaussian` checks Gaussian decay and shifts without a crossed pole. `StageThreeCauchyPole.gaussian_identity` proves the right contour representation by accounting for the pole at the evaluation point and reflecting the left contour. `StageThreeCubicDirichlet.truncation_8192` bounds the truncation error on the line of real part 44 by the absolute Dirichlet mass at 2 divided by `8192^42`. `StageThreeCubicContour.shift_remainder` moves the truncation remainder from the integration line to that line. `StageThreeCubicError.shifted_error_on_disk` integrates an explicit Gaussian majorant and bounds the combined remainder for both centers uniformly on the disk.
 
-`StageThreeStripFourier` shifts each Fourier integral within the strip. `StageThreePoissonQuadrature.trapezoid_error` sums the resulting geometric bound for the nonzero frequencies at any positive mesh. `StageThreeGaussianGridTail.grid_tail_error` sums a geometric majorant for the points outside `[-720,720]`. `StageThreeCubicGrid.xi_approximation_error` combines the three errors for the completed Dedekind zeta function on `|s-2| <= 1`. It applies to the actual 1,441 grid points at mesh `1/5` with the Dirichlet sum through 8192 at both centers. Its explicit bound still depends on the field's absolute mass at 2 and its archimedean factors at 4, 10, 16 and 44. The numerical field bounds, sample enclosures and cubic coefficient comparisons remain to be replayed in Lean. The full `stage 3 4` theorem remains open.
+`StageThreeStripFourier` shifts each Fourier integral within the strip. `StageThreePoissonQuadrature.trapezoid_error` sums the resulting geometric bound for the nonzero frequencies at any positive mesh. `StageThreeGaussianGridTail.grid_tail_error` sums a geometric majorant for the points outside `[-720,720]`. `StageThreeCubicGrid.xi_approximation_error` combines the three errors for the completed Dedekind zeta function on `|s-2| <= 1`. It applies to the actual 1,441 grid points at mesh `1/5` with the Dirichlet sum through 8192 at both centers. Its explicit bound still depends on the field's absolute mass at 2 and its archimedean factors at 4, 10, 16 and 44. The absolute mass bound, sample enclosures and cubic coefficient comparisons remain to be replayed in Lean. The full `stage 3 4` theorem remains open.
 
 Rebuild the pinned [stage-two source package](../erh-stage-two/) first. Put its compiled source directory and the exact formal-conjectures environment on `LEAN_PATH`, then compile the following modules in the listed order with Lean 4.33.1. Include the current directory on `LEAN_PATH`.
 
@@ -154,6 +156,11 @@ StageThreeStripFourier
 StageThreePoissonQuadrature
 StageThreeGaussianGridTail
 StageThreeCubicGrid
+StageThreeCubicBounds
+StageThreeCubicCoefficients
+StageThreeCubicDiscriminant
+StageThreeCubicNumerics
+StageThreeCubicIdealCount
 ```
 
 Run `lean -o Module.olean Module.lean` for each module. `StageThreeCompletion` imports `DedekindThetaAudit` from the stage-two source archive, so build that dependency first. The logs list the axioms of the exported claims. They use only `propext`, `Classical.choice` and `Quot.sound`. Run the following generator checks to reproduce the recorded checkpoints.
