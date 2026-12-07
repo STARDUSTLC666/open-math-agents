@@ -63,7 +63,7 @@ private theorem norm_aeval_eq_resultant (K : Type) [Field K] [NumberField K]
       intro x
       rfl
 
-private theorem power_basis_cubic_discr (K : Type) [Field K] [NumberField K]
+theorem power_basis_cubic_discr (K : Type) [Field K] [NumberField K]
     (pb : PowerBasis ℚ K) {f : ℚ[X]} (hf : minpoly ℚ pb.gen = f)
     (hd : f.natDegree = 3) (hm : f.Monic) :
     Algebra.discr ℚ pb.basis = f.discr := by
@@ -75,7 +75,7 @@ private theorem power_basis_cubic_discr (K : Type) [Field K] [NumberField K]
   rw [h, hm.leadingCoeff, hd]
   norm_num
 
-private theorem cubic_formula {R : Type} [CommRing R] [Nontrivial R] (a b c : ℤ) :
+theorem cubic_formula {R : Type} [CommRing R] [Nontrivial R] (a b c : ℤ) :
     ((Equation.cubic a b c).poly R).discr =
       ((a^2*b^2 - 4*b^3 - 4*a^3*c - 27*c^2 + 18*a*b*c : ℤ) : R) := by
   have hm := (Equation.cubic a b c).monicDegree R
@@ -84,7 +84,7 @@ private theorem cubic_formula {R : Type} [CommRing R] [Nontrivial R] (a b c : �
   simp only [Equation.poly, coeff_add, coeff_X_pow, coeff_C_mul, coeff_X, coeff_C]
   norm_num
 
-private def discValue : Equation → ℤ
+def discValue : Equation → ℤ
   | .cubic a b c => a^2*b^2 - 4*b^3 - 4*a^3*c - 27*c^2 + 18*a*b*c
   | _ => 0
 
@@ -103,6 +103,27 @@ theorem model_degree (i : Fin 68) (hi : 12 ≤ i.val) :
   have h := (checked j).1
   rw [hj] at h
   exact finrank_quotient_span_eq_natDegree.trans (((model i).monicDegree ℚ).natDegree_eq.trans h)
+
+/-- The discriminant of the displayed rational power basis is the explicit
+integer used by the external contour calculation. This does not yet assert
+that this basis is an integral basis. -/
+theorem model_power_basis_discr (i : Fin 68) (hi : 12 ≤ i.val) :
+    letI : Fact (Irreducible ((model i).poly ℚ)) := ⟨model_irreducible i⟩
+    let pb := AdjoinRoot.powerBasis ((model i).monicDegree ℚ).ne_zero
+    Algebra.discr ℚ pb.basis = (discValue (model i) : ℚ) := by
+  let : Fact (Irreducible ((model i).poly ℚ)) := ⟨model_irreducible i⟩
+  dsimp only
+  have hd : (model i).degree = 3 := by
+    rw [← ((model i).monicDegree ℚ).natDegree_eq, ← finrank_quotient_span_eq_natDegree]
+    exact model_degree i hi
+  rw [power_basis_cubic_discr _ _
+    (AdjoinRoot.minpoly_powerBasis_gen_of_monic ((model i).monicDegree ℚ).monic)
+    (((model i).monicDegree ℚ).natDegree_eq.trans hd) ((model i).monicDegree ℚ).monic]
+  generalize hp : model i = p at hd ⊢
+  cases p with
+  | linear c => simp [Equation.degree] at hd
+  | quadratic b c => simp [Equation.degree] at hd
+  | cubic a b c => exact cubic_formula a b c
 
 /-- The absolute field discriminant divides the polynomial discriminant and
 is at most 823 in every cubic representative. -/
@@ -140,3 +161,4 @@ end OMA.StageThreeCubicDiscriminant
 
 #print axioms OMA.StageThreeCubicDiscriminant.model_degree
 #print axioms OMA.StageThreeCubicDiscriminant.model_discr_le
+#print axioms OMA.StageThreeCubicDiscriminant.model_power_basis_discr

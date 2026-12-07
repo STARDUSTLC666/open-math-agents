@@ -66,6 +66,8 @@ python -B stage_three_contour.py --rebuild
 
 ## Lean verification
 
+`StageThreeCubicSquarefreeOrders.power_order_of_squarefree` proves that an integral power basis with squarefree polynomial discriminant spans the full ring of integers, and that its discriminant equals the field discriminant. The proof uses an integer change-of-basis matrix: its determinant squared divides the polynomial discriminant, so that determinant is a unit. `eligible_count` checks exactly 26 cubic representatives meet this condition. For these 26 fields, `model_discr_eq`, `theta_minpoly` and `model_exponent_one` identify the true field discriminant, integral generator polynomial and full power order. `model_factors` and `model_inertia_degree` connect the explicit polynomial reductions with the distinct prime ideals and their residue degrees at every rational prime. The other 30 maximality cases and the finite ideal-count tables remain unverified in Lean; these results do not add any completed cubic root-exclusion row.
+
 `StageThreeCubicKernelJet.jet_kernel` proves the exact power-series formula for the Gaussian Cauchy kernel. `StageThreeCubicSampleJet.jet_xiApproximation` identifies the Taylor jet of the actual finite approximation with two algebraic sums of all 1,441 samples, centered at `2+h` and `-1-h`. The node weights still use the actual ideal counts, archimedean factors and complex exponentials; their finite interval enclosures have not yet been replayed.
 
 The cubic analytic coefficient-error bound is now unconditional. `StageThreeCubicDiscriminant` checks degree three and absolute field discriminant at most 823 for each of the 56 cubic representatives. `StageThreeCubicMajorant.count_le` extends the prime-power ideal-count bound to every positive norm using multiplicativity; its majorant is the arithmetic-function convolution `zeta * (zeta * zeta)`. `StageThreeCubicMass.mass_le_eight` compares the absolutely convergent Dirichlet series at two with `riemannZeta(2)^3 = (pi^2/6)^3 <= 8` for every number field of degree at most three. `StageThreeCubicPrecision.model_xi_coeff_error` and `model_xi_disk_error` therefore bound the completed-zeta finite-grid approximation by `2^-120` for every Taylor coefficient at two and throughout `|s-2| <= 1`, with no remaining mass hypothesis. The finite sample enclosures and final cubic coefficient comparisons remain unfinished; closed-disk root exclusion is still proved for 12 of 68 representatives.
@@ -161,6 +163,7 @@ StageThreeCubicGrid
 StageThreeCubicBounds
 StageThreeCubicCoefficients
 StageThreeCubicDiscriminant
+StageThreeCubicSquarefreeOrders
 StageThreeCubicNumerics
 StageThreeCubicIdealCount
 StageThreeCubicMajorant
