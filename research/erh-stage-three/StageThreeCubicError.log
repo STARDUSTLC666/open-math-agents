@@ -1,0 +1,8 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'OMA.StageThreeCubicError.arch_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.StageThreeCubicError.centers_of_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.StageThreeCubicError.norm_rightIntegrand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.StageThreeCubicError.norm_rightIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.StageThreeCubicError.shifted_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.StageThreeCubicError.shifted_error_on_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit: 0

@@ -82,9 +82,9 @@ python -B stage_three_contour.py --rebuild
 
 `StageThreeQuadraticBoxes` proves how to evaluate the periodic approximant's Taylor series and convert checked coefficient enclosures to a root-exclusion budget. `StageThreeOldQuadratics` transports the seven stage-two ideal counts along explicit polynomial translations. `StageThreeQuadraticPass.seven_pass` proves closed-disk root exclusion for all seven of those quadratic fields. Lean replays 6,656 logarithm intervals in thirteen blocks, then checks all 189 scaled coefficients against the inverse test centers.
 
-`StageThreeExtraQuadraticOrders` proves the integral bases for the four new discriminants −11, 13, 17 and 21. `StageThreeExtraQuadratics.counts` identifies their Dirichlet factors by counting ideals at every prime power. Their coefficient comparisons are still needed.
+`StageThreeExtraQuadraticOrders` proves the integral bases for the four new discriminants −11, 13, 17 and 21. `StageThreeExtraQuadratics.counts` identifies their Dirichlet factors by counting ideals at every prime power. Lean replays another 4,608 logarithm intervals and checks the 108 scaled coefficients for these four fields. `StageThreeNoncubic.pass` proves closed-disk root exclusion for the rational field and all eleven quadratic representatives. `stage_of_cubics` reduces the full finite stage to the remaining 56 cubic rows.
 
-`StageThreeCompletion` constructs the entire completed zeta function with a functional equation and polynomial bounds on vertical strips. `StageThreeGaussian` checks Gaussian decay and shifts without a crossed pole. `StageThreeCauchyPole.gaussian_identity` proves the right contour representation by accounting for the pole at the evaluation point and reflecting the left contour. For the cubic fields the finite sum and quadrature errors and the final coefficient comparisons are still needed in Lean. The full `stage 3 4` theorem remains open.
+`StageThreeCompletion` constructs the entire completed zeta function with a functional equation and polynomial bounds on vertical strips. `StageThreeGaussian` checks Gaussian decay and shifts without a crossed pole. `StageThreeCauchyPole.gaussian_identity` proves the right contour representation by accounting for the pole at the evaluation point and reflecting the left contour. `StageThreeCubicDirichlet.truncation_8192` bounds the truncation error on the line of real part 44 by the absolute Dirichlet mass at 2 divided by `8192^42`. `StageThreeCubicContour.shift_remainder` moves the truncation remainder from the integration line to that line. `StageThreeCubicError.shifted_error_on_disk` integrates an explicit Gaussian majorant and bounds the combined remainder for both centers uniformly on the disk. Numerical verification of this bound for the field data, quadrature and the cubic coefficient comparisons are still needed in Lean. The full `stage 3 4` theorem remains open.
 
 Rebuild the pinned [stage-two source package](../erh-stage-two/) first. Put its compiled source directory and the exact formal-conjectures environment on `LEAN_PATH`, then compile the following modules in the listed order with Lean 4.33.1. Include the current directory on `LEAN_PATH`.
 
@@ -134,9 +134,20 @@ StageThreeQuadraticPass
 StageThreeExtraQuadraticOrders
 StageThreeExtraQuadraticSymbols
 StageThreeExtraQuadratics
+StageThreeExtraQuadraticLogData
+StageThreeExtraQuadraticLog13 through StageThreeExtraQuadraticLog21
+StageThreeExtraQuadraticReplay
+StageThreeExtraQuadraticNeg11
+StageThreeExtraQuadraticPos13
+StageThreeExtraQuadraticPos17
+StageThreeExtraQuadraticPos21
+StageThreeNoncubic
 StageThreeCompletion
 StageThreeGaussian
 StageThreeCauchyPole
+StageThreeCubicDirichlet
+StageThreeCubicContour
+StageThreeCubicError
 ```
 
 Run `lean -o Module.olean Module.lean` for each module. `StageThreeCompletion` imports `DedekindThetaAudit` from the stage-two source archive, so build that dependency first. The logs list the axioms of the exported claims. They use only `propext`, `Classical.choice` and `Quot.sound`. Run the following generator checks to reproduce the recorded checkpoints.
@@ -145,6 +156,7 @@ Run `lean -o Module.olean Module.lean` for each module. `StageThreeCompletion` i
 python -I -S -B emit_stage_three.py --check
 python -I -S -B emit_stage_three_rational.py --check
 python -I -S -B emit_stage_three_quadratics.py --check
+python -I -S -B emit_stage_three_quadratics.py --check --extra
 ```
 
 References: [Dedekind zeta functional equation and order](https://arxiv.org/abs/2009.11886); [Trefethen and Weideman, *The Exponentially Convergent Trapezoidal Rule*](https://doi.org/10.1137/130932132); [FLINT complex ball arithmetic](https://flintlib.org/doc/acb.html).
