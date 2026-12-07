@@ -6,7 +6,7 @@ The target is the Taylor section of `F(w)=(1-w)^(d+5) (T(w)-1) zeta_K(T(w))`, `T
 
 * At `n=3` (18 terms), 43 of the 68 fields have at least one interior root. For `x^3+x^2-2x-1`, exact interval evaluation gives opposite signs at `740830/1000000` and `740831/1000000`, both inside the disk. This field is the real cubic subfield of the seventh cyclotomic field: its generator is `zeta_7+zeta_7^-1`.
 * At `n=4` (27 terms), all 68 fields admit an approximate polynomial inverse on the whole closed disk. With the certified error budgets, the residual coefficient mass is strictly below `1/8` in every field. A zero on the boundary would give residual 1 as well.
-* `StageThreeStart.lean` proves the **root-exclusion child** `OMA.PresentationTests.SiteH2` is equivalent to finding common witnesses at every `B>=3`. `StageThreeSection.lean` identifies this exact 27-term section and proves the implication from the coefficient-mass bounds to `Pass K (3/4) 4`. Neither module imports the interval computations as facts. The 266 field maps and the analytic enclosures have not been formalized in Lean.
+* `StageThreeStart.lean` proves the **root-exclusion child** `OMA.PresentationTests.SiteH2` is equivalent to finding common witnesses at every `B>=3`. `StageThreeSection.lean` identifies this exact 27-term section and proves the implication from the coefficient-mass bounds to `Pass K (3/4) 4`. The Lean verification below checks the field maps and all 68 inverse residuals. The analytic intervals used in the computation remain the input to the finite-stage theorem.
 
 ## Field census
 
@@ -64,6 +64,29 @@ python -B stage_three_sections.py --rebuild --gp /path/to/gp
 python -B stage_three_contour.py --rebuild
 ```
 
-For Lean, first rebuild the pinned [stage-two source package](../erh-stage-two/) in the same repository. With its compiled source directory and exact formal-conjectures environment on `LEAN_PATH`, compile `StageThreeStart.lean` to `StageThreeStart.olean`, then `StageThreeSection.lean`. Both use Lean 4.33.1. Neither a new Lean axiom nor a claim on every `B` is part of this computation.
+## Lean verification
+
+`StageThreeCoverage.cover` proves that every monic irreducible equation in the integer box is represented by one of the 68 listed fields. The kernel checks 399 entries across degrees 1 through 3. A table entry gives either an integer root of an equation of degree at least two or an explicit generator image in a representative of equal degree. The theorem checks all 266 images and closes the degree-zero case separately. All 68 representative polynomials are proved irreducible. Pairwise distinction of the representatives is established by the external signatures described above.
+
+`StageThreeInverseChecks.checked` verifies the residual bounds of all 68 inverses using integer convolution. The generated rows use intervals of width `2^-32` and dyadic inverse coefficients with denominator `2^48`. The generator checks that each published analytic enclosure fits inside the new interval. The Lean theorem `StageThreeConditional.stage_of_intervals` takes only the Taylor coefficient intervals as input and concludes `OMA.PresentationTests.stage 3 4`. Given the same intervals, `remaining_after_four` reduces the cofinal root-exclusion problem to the tail `B >= 4`.
+
+`StageThreeCauchy.coeff_error` proves that a uniform error bound on a circle of radius `R` bounds the error of the normalized Taylor coefficient of order `j` by `error / R^j`. At radius one this gives the same bound for every coefficient. `StageThreeConditional.rational_constant` proves the constant entry in the rational row from the value of the Riemann zeta function at two. The remaining analytic intervals require formal bounds for the contour evaluation or another analytic computation.
+
+Rebuild the pinned [stage-two source package](../erh-stage-two/) first. Put its compiled source directory and the exact formal-conjectures environment on `LEAN_PATH`, then compile the following modules in the listed order with Lean 4.33.1. Include the current directory on `LEAN_PATH`.
+
+```text
+StageThreeStart
+StageThreeSection
+StageThreeFieldKernel
+StageThreeFieldData
+StageThreeCoverage
+StageThreeInverseData
+StageThreeInverseChecks
+StageThreeInverse
+StageThreeConditional
+StageThreeCauchy
+```
+
+Run `lean -o Module.olean Module.lean` for each module. The logs list the axioms of the exported claims. They use only `propext`, `Classical.choice` and `Quot.sound`. Run `python -I -S -B emit_stage_three.py --check` to compare the two generated modules with the public input tables.
 
 References: [Dedekind zeta functional equation and order](https://arxiv.org/abs/2009.11886); [Trefethen and Weideman, *The Exponentially Convergent Trapezoidal Rule*](https://doi.org/10.1137/130932132); [FLINT complex ball arithmetic](https://flintlib.org/doc/acb.html).
