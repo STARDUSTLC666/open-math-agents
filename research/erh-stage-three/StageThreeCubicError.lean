@@ -119,7 +119,7 @@ theorem norm_rightIntegrand {F : ℂ → ℂ} {s : ℂ} (hs : Center s) {x : ℝ
       · exact gaussian_line_bound hs hx t
     _ = _ := by unfold lineScale; ring
 
-private theorem quadratic_gaussian_le (x t : ℝ) :
+theorem quadratic_gaussian_le (x t : ℝ) :
     (x^2+t^2) * Real.exp (-(1/64)*t^2) ≤ (x^2+128) * Real.exp (-(1/128)*t^2) := by
   let y : ℝ := t^2/128
   have h0 : 0 ≤ y := by dsimp [y]; positivity
@@ -142,15 +142,14 @@ private theorem quadratic_gaussian_le (x t : ℝ) :
 def lineMass (x : ℝ) : ℝ :=
   lineScale K x * (x^2+128) * Real.sqrt (Real.pi / (1/128))
 
-theorem norm_rightIntegral {F : ℂ → ℂ} {s : ℂ} (hs : Center s) {x : ℝ}
+theorem integral_norm_rightIntegrand {F : ℂ → ℂ} {s : ℂ} (hs : Center s) {x : ℝ}
     (hx : 3 < x) {M : ℝ} (hM : 0 ≤ M) (hF : ∀ t, ‖F (line x t)‖ ≤ M) :
-    ‖∫ t : ℝ, rightIntegrand K F s (line x t)‖ ≤ lineMass K x * M := by
+    (∫ t : ℝ, ‖rightIntegrand K F s (line x t)‖) ≤ lineMass K x * M := by
   let A := lineScale K x * M
   have hA : 0 ≤ A := by dsimp [A, lineScale]; positivity
   let G : ℝ → ℝ := fun t => (A*(x^2+128)) * Real.exp (-(1/128)*t^2)
   have hG : Integrable G := (integrable_exp_neg_mul_sq (by norm_num : (0 : ℝ) < 1/128)).const_mul _
   calc
-    _ ≤ ∫ t : ℝ, ‖rightIntegrand K F s (line x t)‖ := norm_integral_le_integral_norm _
     _ ≤ ∫ t : ℝ, G t := by
       apply integral_mono_of_nonneg (Filter.Eventually.of_forall fun _ => norm_nonneg _) hG
       refine Filter.Eventually.of_forall fun t => (norm_rightIntegrand K hs hx hM (hF t)).trans ?_
@@ -159,6 +158,11 @@ theorem norm_rightIntegral {F : ℂ → ℂ} {s : ℂ} (hs : Center s) {x : ℝ}
     _ = _ := by
       simp only [G, integral_const_mul, integral_gaussian, A, lineMass]
       ring
+
+theorem norm_rightIntegral {F : ℂ → ℂ} {s : ℂ} (hs : Center s) {x : ℝ}
+    (hx : 3 < x) {M : ℝ} (hM : 0 ≤ M) (hF : ∀ t, ‖F (line x t)‖ ≤ M) :
+    ‖∫ t : ℝ, rightIntegrand K F s (line x t)‖ ≤ lineMass K x * M :=
+  (norm_integral_le_integral_norm _).trans (integral_norm_rightIntegrand K hs hx hM hF)
 
 /-- Move the error to real part 44 and integrate the explicit pointwise majorant. -/
 theorem shifted_error {s : ℂ} (hs : Center s) :
@@ -192,6 +196,8 @@ end OMA.StageThreeCubicError
 #print axioms OMA.StageThreeCubicError.arch_norm_le
 #print axioms OMA.StageThreeCubicError.centers_of_disk
 #print axioms OMA.StageThreeCubicError.norm_rightIntegrand
+#print axioms OMA.StageThreeCubicError.quadratic_gaussian_le
+#print axioms OMA.StageThreeCubicError.integral_norm_rightIntegrand
 #print axioms OMA.StageThreeCubicError.norm_rightIntegral
 #print axioms OMA.StageThreeCubicError.shifted_error
 #print axioms OMA.StageThreeCubicError.shifted_error_on_disk

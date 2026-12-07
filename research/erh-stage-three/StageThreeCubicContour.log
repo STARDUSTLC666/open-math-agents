@@ -2,4 +2,7 @@ Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7a
 'OMA.StageThreeCubicContour.xi_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OMA.StageThreeCubicContour.remainder_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OMA.StageThreeCubicContour.shift_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.StageThreeCubicContour.arch_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.StageThreeCubicContour.finiteZeta_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.StageThreeCubicContour.arch_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 Exit: 0

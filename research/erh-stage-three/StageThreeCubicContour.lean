@@ -41,13 +41,13 @@ private theorem gammaC_diff {z : ℂ} (hz : 0 < z.re) : DifferentiableAt ℂ Gam
     funext fun w => (Gammaℝ_mul_Gammaℝ_add_one w).symm]
   exact h
 
-private theorem arch_diff {z : ℂ} (hz : 0 < z.re) : DifferentiableAt ℂ (arch K) z := by
+theorem arch_diff {z : ℂ} (hz : 0 < z.re) : DifferentiableAt ℂ (arch K) z := by
   unfold arch
   exact (((by fun_prop : DifferentiableAt ℂ
     (fun w : ℂ => exp (w * (Real.log (discr K).natAbs / 2 : ℝ))) z).mul
     ((gammaR_diff hz).pow _)).mul ((gammaC_diff hz).pow _))
 
-private theorem finiteZeta_diff (N : ℕ) (z : ℂ) : DifferentiableAt ℂ (finiteZeta K N) z := by
+theorem finiteZeta_diff (N : ℕ) (z : ℂ) : DifferentiableAt ℂ (finiteZeta K N) z := by
   unfold finiteZeta
   apply DifferentiableAt.fun_sum
   intro n _
@@ -60,7 +60,7 @@ private theorem finiteZeta_diff (N : ℕ) (z : ℂ) : DifferentiableAt ℂ (fini
       (differentiableAt_const_cpow_of_neZero (n : ℂ) z)
       (Complex.cpow_ne_zero_iff.mpr (Or.inl hnc))
 
-private theorem arch_bound {a b : ℝ} (ha : 0 < a) : StripBound a b (arch K) := by
+theorem arch_bound {a b : ℝ} (ha : 0 < a) : StripBound a b (arch K) := by
   let l := Real.log (discr K).natAbs / 2
   obtain ⟨E, hE⟩ := isCompact_Icc.bddAbove_image (f := fun x : ℝ => Real.exp (x*l))
     (K := Icc a b) (by fun_prop)
@@ -140,3 +140,6 @@ end OMA.StageThreeCubicContour
 #print axioms OMA.StageThreeCubicContour.xi_eq
 #print axioms OMA.StageThreeCubicContour.remainder_eq
 #print axioms OMA.StageThreeCubicContour.shift_remainder
+#print axioms OMA.StageThreeCubicContour.arch_diff
+#print axioms OMA.StageThreeCubicContour.finiteZeta_diff
+#print axioms OMA.StageThreeCubicContour.arch_bound
