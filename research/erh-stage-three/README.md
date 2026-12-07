@@ -72,6 +72,12 @@ python -B stage_three_contour.py --rebuild
 
 `StageThreeCauchy.coeff_error` proves that a uniform error bound on a circle of radius `R` bounds the error of the normalized Taylor coefficient of order `j` by `error / R^j`. At radius one this gives the same bound for every coefficient. `StageThreeConditional.rational_constant` proves the constant entry in the rational row from the value of the Riemann zeta function at two. The remaining analytic intervals require formal bounds for the contour evaluation or another analytic computation.
 
+`StageThreeEulerCell` and `StageThreeHurwitz` prove the sixth-order Euler–Maclaurin estimate for the complex Hurwitz series. `StageThreeRationalAnalytic.rational_scaled_error` bounds all 27 rational coefficients within `2^-24` of a finite Euler–Maclaurin approximant. `StageThreePeriodic` bounds the corresponding approximant for any periodic Dirichlet series with coefficient modulus at most one. `StageThreeQuadraticAnalytic.quadratic_scaled_error` gives a coefficient error of `2^-19` whenever the quadratic field's ideal counts identify the stated periodic factor.
+
+`StageThreeBudget.checked_coarse` rechecks all 68 inverse tests with a coefficient error budget of `2^-18` around the dyadic centers. `stage_of_coarse` needs only these wider enclosures. The finite approximant coefficients still have to be tied to the centers, and the cubic coefficient bounds still need a Lean proof.
+
+`StageThreeTaylor` proves the algebra of normalized derivatives, including multiplication, inversion and substitution at zero. `StageThreeFixed` proves sound outward dyadic rounding, and `StageThreeLogs` proves the logarithm bounds used by the finite evaluator.
+
 Rebuild the pinned [stage-two source package](../erh-stage-two/) first. Put its compiled source directory and the exact formal-conjectures environment on `LEAN_PATH`, then compile the following modules in the listed order with Lean 4.33.1. Include the current directory on `LEAN_PATH`.
 
 ```text
@@ -85,6 +91,15 @@ StageThreeInverseChecks
 StageThreeInverse
 StageThreeConditional
 StageThreeCauchy
+StageThreeBudget
+StageThreeEulerCell
+StageThreeHurwitz
+StageThreeRationalAnalytic
+StageThreePeriodic
+StageThreeQuadraticAnalytic
+StageThreeTaylor
+StageThreeFixed
+StageThreeLogs
 ```
 
 Run `lean -o Module.olean Module.lean` for each module. The logs list the axioms of the exported claims. They use only `propext`, `Classical.choice` and `Quot.sound`. Run `python -I -S -B emit_stage_three.py --check` to compare the two generated modules with the public input tables.
