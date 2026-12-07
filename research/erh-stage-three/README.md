@@ -66,7 +66,11 @@ python -B stage_three_contour.py --rebuild
 
 ## Lean verification
 
-`StageThreeCubicSquarefreeOrders.power_order_of_squarefree` proves that an integral power basis with squarefree polynomial discriminant spans the full ring of integers, and that its discriminant equals the field discriminant. The proof uses an integer change-of-basis matrix: its determinant squared divides the polynomial discriminant, so that determinant is a unit. `eligible_count` checks exactly 26 cubic representatives meet this condition. For these 26 fields, `model_discr_eq`, `theta_minpoly` and `model_exponent_one` identify the true field discriminant, integral generator polynomial and full power order. `model_factors` and `model_inertia_degree` connect the explicit polynomial reductions with the distinct prime ideals and their residue degrees at every rational prime. The other 30 maximality cases and the finite ideal-count tables remain unverified in Lean; these results do not add any completed cubic root-exclusion row.
+`StageThreeCubicSquarefreeOrders.power_order_of_squarefree` proves that an integral power basis with squarefree polynomial discriminant spans the full ring of integers, and that its discriminant equals the field discriminant. The proof uses an integer change-of-basis matrix: its determinant squared divides the polynomial discriminant, so that determinant is a unit. `eligible_count` checks exactly 26 cubic representatives meet this condition. `theta_minpoly` identifies the generator minimal polynomial in all 68 models.
+
+`StageThreePowerOrder.power_order_of_prime_test` handles the remaining 30 cubic models. If an integer change-of-basis determinant were a nonunit, a prime divisor would give a nonzero residue vector whose power-basis combination is a prime multiple of a genuine algebraic integer. Localization identifies its rational characteristic polynomial with the polynomial of its integral multiplication matrix; the coefficient of degree `k` is divisible by the prime to the power `degree-k`. `StageThreeCubicOrderMatrix` identifies the actual multiplication matrices with the explicit companion-matrix formula and proves their trace, second coefficient and determinant formulas.
+
+`StageThreeCubicIndexData.residue_test` checks every relevant prime and every residue vector using `decide +kernel`, with no native evaluation oracle. The polynomial discriminants are positive in absolute value and at most 823, so every possible index prime is less than 29; the only nonempty tests use primes 2, 3, 5 and 7. These are the 36 field-prime pairs and 1,147 nonzero vectors also checked by the separate integer experiment. None satisfies all three divisibilities. `StageThreeCubicOrders.model_order` applies these obstructions to prove the full integral power order and exact field discriminant for **all 56 cubic representatives**. `model_exponent_one`, `model_prime_good` and `model_inertia_degree` discharge the Kummer-Dedekind index condition and identify residue degrees at every rational prime, including ramified primes. Finite ideal-count tables and analytic sample enclosures remain unfinished; these results do not add a completed cubic root-exclusion row.
 
 `StageThreeCubicKernelJet.jet_kernel` proves the exact power-series formula for the Gaussian Cauchy kernel. `StageThreeCubicSampleJet.jet_xiApproximation` identifies the Taylor jet of the actual finite approximation with two algebraic sums of all 1,441 samples, centered at `2+h` and `-1-h`. The node weights still use the actual ideal counts, archimedean factors and complex exponentials; their finite interval enclosures have not yet been replayed.
 
@@ -164,6 +168,10 @@ StageThreeCubicBounds
 StageThreeCubicCoefficients
 StageThreeCubicDiscriminant
 StageThreeCubicSquarefreeOrders
+StageThreePowerOrder
+StageThreeCubicOrderMatrix
+StageThreeCubicIndexData
+StageThreeCubicOrders
 StageThreeCubicNumerics
 StageThreeCubicIdealCount
 StageThreeCubicMajorant
