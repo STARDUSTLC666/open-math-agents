@@ -74,9 +74,13 @@ python -B stage_three_contour.py --rebuild
 
 `StageThreeEulerCell` and `StageThreeHurwitz` prove the sixth-order Euler–Maclaurin estimate for the complex Hurwitz series. `StageThreeRationalAnalytic.rational_scaled_error` bounds all 27 rational coefficients within `2^-24` of a finite Euler–Maclaurin approximant. `StageThreePeriodic` bounds the corresponding approximant for any periodic Dirichlet series with coefficient modulus at most one. `StageThreeQuadraticAnalytic.quadratic_scaled_error` gives a coefficient error of `2^-19` whenever the quadratic field's ideal counts identify the stated periodic factor.
 
-`StageThreeBudget.checked_coarse` rechecks all 68 inverse tests with a coefficient error budget of `2^-18` around the dyadic centers. `stage_of_coarse` needs only these wider enclosures. The finite approximant coefficients still have to be tied to the centers, and the cubic coefficient bounds still need a Lean proof.
+`StageThreeBudget.checked_coarse` rechecks all 68 inverse tests with a coefficient error budget of `2^-18` around the dyadic centers. `stage_of_coarse` needs only these wider enclosures.
 
 `StageThreeTaylor` proves the algebra of normalized derivatives, including multiplication, inversion and substitution at zero. `StageThreeFixed` proves sound outward dyadic rounding, and `StageThreeLogs` proves the logarithm bounds used by the finite evaluator.
+
+`StageThreeRationalReplay.checked_near` replays 513 logarithm intervals and all 27 rational coefficient checks. It applies a single outward rounding to each normalized logarithm power, including the denominator, before evaluating the remaining Taylor operations. Together with the analytic error bound, this proves `StageThreeRationalReplay.rational_pass`, the unconditional closed-disk root exclusion for the rational row.
+
+`StageThreeQuadraticBoxes` proves how to evaluate the periodic approximant's Taylor series and convert checked coefficient enclosures to a root-exclusion budget. `StageThreeOldQuadratics` identifies the Dirichlet factors in seven rows of the larger census by transporting the stage-two ideal counts along explicit polynomial translations. `StageThreeRatioBoxes` extends the tighter rounding to positive rational bases. The quadratic coefficient comparisons and the cubic analytic enclosures remain open in Lean, as does the full `stage 3 4` theorem.
 
 Rebuild the pinned [stage-two source package](../erh-stage-two/) first. Put its compiled source directory and the exact formal-conjectures environment on `LEAN_PATH`, then compile the following modules in the listed order with Lean 4.33.1. Include the current directory on `LEAN_PATH`.
 
@@ -100,8 +104,20 @@ StageThreeQuadraticAnalytic
 StageThreeTaylor
 StageThreeFixed
 StageThreeLogs
+StageThreeSeriesBoxes
+StageThreeFiniteTaylor
+StageThreeApproximationBoxes
+StageThreeRatioBoxes
+StageThreeCayleyJet
+StageThreeCayleyBoxes
+StageThreeRationalBoxes
+StageThreeRationalFast
+StageThreeRationalData
+StageThreeRationalReplay
+StageThreeQuadraticBoxes
+StageThreeOldQuadratics
 ```
 
-Run `lean -o Module.olean Module.lean` for each module. The logs list the axioms of the exported claims. They use only `propext`, `Classical.choice` and `Quot.sound`. Run `python -I -S -B emit_stage_three.py --check` to compare the two generated modules with the public input tables.
+Run `lean -o Module.olean Module.lean` for each module. The logs list the axioms of the exported claims. They use only `propext`, `Classical.choice` and `Quot.sound`. Run `python -I -S -B emit_stage_three.py --check` to compare the census and inverse modules with the public input tables, and `python -I -S -B emit_stage_three_rational.py --check` to reproduce the rational checkpoints.
 
 References: [Dedekind zeta functional equation and order](https://arxiv.org/abs/2009.11886); [Trefethen and Weideman, *The Exponentially Convergent Trapezoidal Rule*](https://doi.org/10.1137/130932132); [FLINT complex ball arithmetic](https://flintlib.org/doc/acb.html).
