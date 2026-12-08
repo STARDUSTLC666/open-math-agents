@@ -1,0 +1,7 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'OMA.StageThreeCubicLocalTwoCounts.rowFactor_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.StageThreeCubicLocalTwoCounts.rowFactor_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.StageThreeCubicLocalTwoCounts.row_key_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.StageThreeCubicLocalTwoCounts.local_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.StageThreeCubicLocalTwoCounts.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit: 0

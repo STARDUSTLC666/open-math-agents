@@ -70,9 +70,13 @@ python -B stage_three_contour.py --rebuild
 
 `StageThreePowerOrder.power_order_of_prime_test` handles the remaining 30 cubic models. If an integer change-of-basis determinant were a nonunit, a prime divisor would give a nonzero residue vector whose power-basis combination is a prime multiple of a genuine algebraic integer. Localization identifies its rational characteristic polynomial with the polynomial of its integral multiplication matrix; the coefficient of degree `k` is divisible by the prime to the power `degree-k`. `StageThreeCubicOrderMatrix` identifies the actual multiplication matrices with the explicit companion-matrix formula and proves their trace, second coefficient and determinant formulas.
 
-`StageThreeCubicIndexData.residue_test` checks every relevant prime and every residue vector using `decide +kernel`, with no native evaluation oracle. The polynomial discriminants are positive in absolute value and at most 823, so every possible index prime is less than 29; the only nonempty tests use primes 2, 3, 5 and 7. These are the 36 field-prime pairs and 1,147 nonzero vectors also checked by the separate integer experiment. None satisfies all three divisibilities. `StageThreeCubicOrders.model_order` applies these obstructions to prove the full integral power order and exact field discriminant for **all 56 cubic representatives**. `model_exponent_one`, `model_prime_good` and `model_inertia_degree` discharge the Kummer-Dedekind index condition and identify residue degrees at every rational prime, including ramified primes. Finite ideal-count tables and analytic sample enclosures remain unfinished; these results do not add a completed cubic root-exclusion row.
+StageThreeCubicIndexData.residue_test checks every relevant prime and residue vector using decide +kernel. The polynomial discriminants are at most 823 in absolute value, so every possible index prime is less than 29. The nonempty tests use primes 2, 3, 5 and 7. StageThreeCubicOrders.model_order proves the full integral power order and exact field discriminant for all 56 cubic representatives. Its prime-factor correspondence gives the true residue degrees, including at ramified primes. The first exact local ideal-count block is kernel-checked; other prime blocks and analytic sample enclosures remain unfinished. No new cubic root-exclusion row follows from this result.
 
-`StageThreeCubicKernelJet.jet_kernel` proves the exact power-series formula for the Gaussian Cauchy kernel. `StageThreeCubicSampleJet.jet_xiApproximation` identifies the Taylor jet of the actual finite approximation with two algebraic sums of all 1,441 samples, centered at `2+h` and `-1-h`. The node weights still use the actual ideal counts, archimedean factors and complex exponentials; their finite interval enclosures have not yet been replayed.
+StageThreeLocalIdealCount.weightedEquiv identifies ideals of norm p^e with multisets of distinct primes above p, weighted by residue degrees. count_eq_factor_product extends local factors multiplicatively to every positive norm. For the 56 proved cubic power orders, StageThreeCubicLocalCounts.count_prime_power identifies each local coefficient with the finite exponent-vector count of the reduced minimal polynomial. This handles ramified primes and mixed splitting types. For type [1,2], mixed_localCoeff proves the count is floor(e/2)+1.
+
+StageThreeCubicLocalTwoCounts.counts checks 56 cubic representatives and exponents 0 through 13: 784 exact ideal counts for powers of 2. Eight distinct factorization patterns modulo 2 are certified by explicit irreducible factors and product identities. emit_stage_three_local_two.py reproduces the integer table, and Lean checks it again with decide +kernel.
+
+StageThreeCubicKernelJet.jet_kernel proves the power-series formula for the Gaussian Cauchy kernel. StageThreeCubicSampleJet.jet_xiApproximation identifies the Taylor jet of the finite approximation with two algebraic sums over all 1,441 samples, centered at 2+h and -1-h. The finite interval enclosures for the node weights have not yet been replayed.
 
 The cubic analytic coefficient-error bound is now unconditional. `StageThreeCubicDiscriminant` checks degree three and absolute field discriminant at most 823 for each of the 56 cubic representatives. `StageThreeCubicMajorant.count_le` extends the prime-power ideal-count bound to every positive norm using multiplicativity; its majorant is the arithmetic-function convolution `zeta * (zeta * zeta)`. `StageThreeCubicMass.mass_le_eight` compares the absolutely convergent Dirichlet series at two with `riemannZeta(2)^3 = (pi^2/6)^3 <= 8` for every number field of degree at most three. `StageThreeCubicPrecision.model_xi_coeff_error` and `model_xi_disk_error` therefore bound the completed-zeta finite-grid approximation by `2^-120` for every Taylor coefficient at two and throughout `|s-2| <= 1`, with no remaining mass hypothesis. The finite sample enclosures and final cubic coefficient comparisons remain unfinished; closed-disk root exclusion is still proved for 12 of 68 representatives.
 
@@ -133,7 +137,6 @@ StageThreeRationalReplay
 StageThreeQuadraticBoxes
 StageThreeOldQuadratics
 StageThreeQuadraticLogData
-StageThreeQuadraticLog0 through StageThreeQuadraticLog12
 StageThreeQuadraticReplay
 StageThreeQuadraticNeg3
 StageThreeQuadraticNeg4
@@ -147,7 +150,6 @@ StageThreeExtraQuadraticOrders
 StageThreeExtraQuadraticSymbols
 StageThreeExtraQuadratics
 StageThreeExtraQuadraticLogData
-StageThreeExtraQuadraticLog13 through StageThreeExtraQuadraticLog21
 StageThreeExtraQuadraticReplay
 StageThreeExtraQuadraticNeg11
 StageThreeExtraQuadraticPos13
@@ -179,6 +181,14 @@ StageThreeCubicMass
 StageThreeCubicPrecision
 StageThreeCubicKernelJet
 StageThreeCubicSampleJet
+StageThreeWeightedMultiset
+StageThreeLocalIdealCount
+StageThreeLocalCoefficients
+StageThreeCubicLocalCounts
+StageThreeCubicFactorCertificate
+StageThreeCubicLocalTwoData
+StageThreeCubicLocalTwo
+StageThreeCubicLocalTwoCounts
 ```
 
 Run `lean -o Module.olean Module.lean` for each module. `StageThreeCompletion` imports `DedekindThetaAudit` from the stage-two source archive, so build that dependency first. The logs list the axioms of the exported claims. They use only `propext`, `Classical.choice` and `Quot.sound`. Run the following generator checks to reproduce the recorded checkpoints.
@@ -188,6 +198,7 @@ python -I -S -B emit_stage_three.py --check
 python -I -S -B emit_stage_three_rational.py --check
 python -I -S -B emit_stage_three_quadratics.py --check
 python -I -S -B emit_stage_three_quadratics.py --check --extra
+python -E -s -S -B emit_stage_three_local_two.py --check
 ```
 
 References: [Dedekind zeta functional equation and order](https://arxiv.org/abs/2009.11886); [Trefethen and Weideman, *The Exponentially Convergent Trapezoidal Rule*](https://doi.org/10.1137/130932132); [FLINT complex ball arithmetic](https://flintlib.org/doc/acb.html).

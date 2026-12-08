@@ -1,0 +1,6 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'OMA.StageThreeWeightedMultiset.weightEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.StageThreeWeightedMultiset.boundedEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.StageThreeWeightedMultiset.card_eq_localCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.StageThreeWeightedMultiset.mapEquiv' depends on axioms: [propext, Quot.sound]
+Exit: 0
