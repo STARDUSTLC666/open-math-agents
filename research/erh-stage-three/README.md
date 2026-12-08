@@ -102,6 +102,16 @@ The cubic analytic coefficient-error bound is now unconditional. `StageThreeCubi
 
 `StageThreeStripFourier` shifts each Fourier integral within the strip. `StageThreePoissonQuadrature.trapezoid_error` sums the resulting geometric bound for the nonzero frequencies at any positive mesh. `StageThreeGaussianGridTail.grid_tail_error` sums a geometric majorant for the points outside `[-720,720]`. `StageThreeCubicGrid.xi_approximation_error` combines the three errors for the completed Dedekind zeta function on `|s-2| <= 1`. It applies to the actual 1,441 grid points at mesh `1/5` with the Dirichlet sum through 8192 at both centers. The general formula retains the field's absolute mass at two and archimedean factors at 4, 10, 16 and 44; `StageThreeCubicPrecision` discharges these inputs for all 56 cubic models. Sample enclosures and cubic coefficient comparisons remain to be replayed in Lean. The full `stage 3 4` theorem remains open.
 
+## Applying the totally real and CM zero theorem
+
+Theorem 1.1 of Baiying Liu's [preprint, arXiv:2612.00545v2](https://arxiv.org/html/2612.00545v2), gives a zero statement for totally real and CM fields. The [companion Lean statements](https://github.com/liubaiying101/extended-riemann-hypothesis-totally-real-CM/blob/3f71ab605565308bf9434b48fa0ca38173072cf0/src/Statements.lean) quantify over one analytic continuation. `StageThreeLiterature.continuations_agree` proves uniqueness off 1. `field_erh` transfers the zero statement to the website's definition, which uses every analytic continuation. `site_h2_iff_remaining` shows that, given the companion conclusions as premises, the site's cofinal Taylor assertion reduces to fields outside those two classes. The [companion audit configuration](https://github.com/liubaiying101/extended-riemann-hypothesis-totally-real-CM/blob/3f71ab605565308bf9434b48fa0ca38173072cf0/comparator.json) permits two external Brumer–Stark statements. The transfer module compiles with the three standard Lean axioms and takes the zero statements as explicit hypotheses.
+
+The field discriminant sign gives signature `(3,0)` or `(1,1)` for each cubic model. Lean checks 46 mixed-signature rows, leaving 10 totally real cubics. All 12 noncubic rows are also totally real or CM. `neg23_late` applies the existing height bound to the field of `X^3-X-1` and proves unconditional eventual passage at radius `3/4`. Consequently `stage_three_late_of_remaining` needs eventual passage on 45 rows together with the literature hypotheses. It yields one common tail of truncation indices for the whole box. The fixed 27-term test at `n=4` still has unconditional Lean proofs for 12 rows.
+
+Levent Alpöge's [announcement](https://x.com/__alpoge__/status/2130080183470411888) links an [archive of 41 Lean statements](https://alpo.ge/statements_only.tar.gz). The archive retrieved on December 8, 2026 has SHA-256 `8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796`. `ExtendedRiemannHypothesis.lean` states the conjecture for every number field using the entire continuation of `(s-1) ζ_F(s)`. Its theorem body is `sorry`. The Artin holomorphy and Dedekind quotient and compositum statements also have placeholder theorem bodies.
+
+`StageThreeAlpoge.statement_iff_erh` proves that Alpöge's precise proposition is equivalent to ERH as defined in Formal Conjectures. `statement_iff_root_child` proves equivalence to the cofinal Taylor root goal. `exact_desk_of_statement` derives the exact upper half grid goal on the desk, including its prescribed mesh, truncation, and strict lower bound. The three theorems pass the axiom audit and depend only on the released proposition as an input. A proof of that proposition would discharge the outstanding hypothesis of this bridge.
+
 Rebuild the pinned [stage-two source package](../erh-stage-two/) first. Put its compiled source directory and the exact formal-conjectures environment on `LEAN_PATH`, then compile the following modules in the listed order with Lean 4.33.1. Include the current directory on `LEAN_PATH`.
 
 ```text
@@ -189,6 +199,8 @@ StageThreeCubicFactorCertificate
 StageThreeCubicLocalTwoData
 StageThreeCubicLocalTwo
 StageThreeCubicLocalTwoCounts
+StageThreeLiterature
+StageThreeAlpoge
 ```
 
 Run `lean -o Module.olean Module.lean` for each module. `StageThreeCompletion` imports `DedekindThetaAudit` from the stage-two source archive, so build that dependency first. The logs list the axioms of the exported claims. They use only `propext`, `Classical.choice` and `Quot.sound`. Run the following generator checks to reproduce the recorded checkpoints.

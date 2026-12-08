@@ -1,0 +1,13 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'OMA.StageThreeLiterature.continuations_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.StageThreeLiterature.field_erh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.StageThreeLiterature.threshold_of_field_erh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.StageThreeLiterature.site_h2_iff_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.StageThreeLiterature.cubic_signature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.StageThreeLiterature.mixed_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.StageThreeLiterature.cubic_mixed_iff_uncovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.StageThreeLiterature.stage_three_late_of_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.StageThreeLiterature.neg23_late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.StageThreeLiterature.remaining_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.StageThreeLiterature.stage_three_late_of_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit: 0
