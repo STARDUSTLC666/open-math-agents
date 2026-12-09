@@ -1,0 +1,29 @@
+{
+  "checked_at_utc": "2026-12-09T18:38:12+00:00",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean_version": "leanprover/lean4:v4.33.1",
+  "source": "Cubic1048.lean",
+  "source_sha256": "88dbb0ba827bf7ffdc280e3e8c826314a889e6046f9805bdc6fdb2cc0c48b067",
+  "compiler_exit_code": 0,
+  "declarations": [
+    "Cubic1048.counterexample",
+    "Cubic1048.cubic_expanded",
+    "Cubic1048.low_degree_has_large_component",
+    "Cubic1048.least_degree"
+  ],
+  "allowed_axioms_seen": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "radius_interval": [
+    "3/2",
+    "8/5"
+  ],
+  "least_positive_degree": 3,
+  "cubic_component_diameter_upper_bound": "2/5",
+  "separate_pr": {
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/240631",
+    "only_file": "proofs/Erdos1048.erdos_1048.variants.diam_ge_two_is_best.lean"
+  }
+}

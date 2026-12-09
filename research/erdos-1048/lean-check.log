@@ -1,0 +1,4 @@
+'Cubic1048.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic1048.cubic_expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic1048.low_degree_has_large_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic1048.least_degree' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,131 @@
+{
+  "checked_at_utc": "2026-12-09T19:01:58.708425+00:00",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "compiler": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "warning_as_error": true,
+  "fresh_local_modules": 6,
+  "declarations_audited": 17,
+  "modules": {
+    "Cubic1048": {
+      "source_sha256": "88dbb0ba827bf7ffdc280e3e8c826314a889e6046f9805bdc6fdb2cc0c48b067",
+      "exit_code": 0,
+      "axioms": {
+        "Cubic1048.counterexample": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Cubic1048.cubic_expanded": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Cubic1048.low_degree_has_large_component": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Cubic1048.least_degree": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "SymmetricCubic1048": {
+      "source_sha256": "adf00ff0f93281143f2a6eaad929866310e0a184f1a97b43d6cef9ee8c9def02",
+      "exit_code": 0,
+      "axioms": {
+        "SymmetricCubic1048.exact_diameter": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SymmetricCubic1048.family_criterion": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "Quadratic1048": {
+      "source_sha256": "1c52c0dcd68602c11e51233c9c6641d8b4771f876eb8f92ff32b7a727e00fd21",
+      "exit_code": 0,
+      "axioms": {
+        "Quadratic1048.low_degree": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Quadratic1048.degree_at_least_three": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "DegreeBounds1048": {
+      "source_sha256": "fb553d15c6f24a360ae8ede3ea6695a7615fa1e2e0bb047db0fc7e6fc6614d26",
+      "exit_code": 0,
+      "axioms": {
+        "DegreeBounds1048.near_two": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "DegreeBounds1048.at_least_four": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CubicPhase1048": {
+      "source_sha256": "97d0374d346fa23d442f08bc7d7112f673cdf9722aac1e4eecfe8949a5ac0a3d",
+      "exit_code": 0,
+      "axioms": {
+        "CubicPhase1048.polynomial_test": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CubicPhase1048.two_boundaries": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CubicPhase1048.least_of_score": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CubicPhase1048.family_phase_and_degree": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CubicPhase1048.least_on_certified_interval": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "Quartic1048": {
+      "source_sha256": "a7bff711545f999eba4976a6d9e7c0ce5f935b9970b63da98ecddfc1b994124f",
+      "exit_code": 0,
+      "axioms": {
+        "Quartic1048.component_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Quartic1048.least_degree": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  }
+}
