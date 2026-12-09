@@ -3,6 +3,9 @@ import Mathlib.Analysis.Complex.OpenMapping
 
 /-! Pommerenke's diameter bound for a component of `{z : ‖f(z)‖ < 1}` when all roots have `‖z‖ ≤ r ≤ 1`. -/
 
+-- Adapted from the project's merged proof. For r < 1 we use the disk about
+-- the origin, without a second-moment estimate on the roots.
+
 open Set Polynomial
 open scoped BigOperators ComplexConjugate ENNReal
 
@@ -32,29 +35,6 @@ private lemma ediam_gt {K : Set ℂ} {x y : ℂ} {d : ℝ} (hd : 0 ≤ d)
   rw [← Metric.ediam_closure]
   exact lt_of_lt_of_le (by rw [edist_dist]; exact ENNReal.ofReal_lt_ofReal_iff'.2 ⟨hxy, by linarith⟩)
     (Metric.edist_le_ediam_of_mem hx hy)
-
-private lemma sum_normSq_shift {n : ℕ} (b : Fin n → ℂ) (hb : ∑ i, b i = 0) (z : ℂ) :
-    ∑ i, Complex.normSq (z - b i) = (n : ℝ) * Complex.normSq z + ∑ i, Complex.normSq (b i) := by
-  have hc : ∑ i, conj (b i) = 0 := by rw [← map_sum (starRingEnd ℂ), hb, map_zero]
-  have hre : ∑ i, (z * conj (b i)).re = 0 := by
-    change ∑ i, Complex.reLm (z * conj (b i)) = 0
-    rw [← map_sum Complex.reLm, ← Finset.mul_sum, hc, mul_zero, map_zero]
-  simp only [Complex.normSq_sub z, Finset.sum_sub_distrib, Finset.sum_add_distrib,
-    ← Finset.mul_sum, hre, mul_zero, sub_zero, Finset.sum_const, Finset.card_univ,
-    Fintype.card_fin, nsmul_eq_mul]
-
-private lemma norm_prod_le_one {n : ℕ} (p : Fin n → ℂ) (hp : ∑ i, ‖p i‖ ^ 2 ≤ n) :
-    ‖∏ i, p i‖ ≤ 1 := by
-  have h1 : ∏ i, ‖p i‖ ^ 2 ≤ 1 := by
-    calc ∏ i, ‖p i‖ ^ 2
-        ≤ ∏ i, Real.exp (‖p i‖ ^ 2 - 1) :=
-          Finset.prod_le_prod (fun _ _ => sq_nonneg _) fun i _ => by
-            linarith [Real.add_one_le_exp (‖p i‖ ^ 2 - 1)]
-      _ = Real.exp (∑ i, (‖p i‖ ^ 2 - 1)) := (Real.exp_sum _ _).symm
-      _ ≤ Real.exp 0 := Real.exp_le_exp.mpr (by simp [Finset.sum_sub_distrib]; linarith)
-      _ = 1 := Real.exp_zero
-  rw [Finset.prod_pow, ← norm_prod] at h1
-  exact (sq_le_sq₀ (norm_nonneg _) zero_le_one).1 (by simpa using h1)
 
 private lemma escapes_unit {n : ℕ} (f : ℂ[X]) (a : Fin n → ℂ)
     (hfEval : ∀ z, f.eval z = ∏ i, (z - a i)) (ha : ∀ i, ‖a i‖ ≤ 1)
@@ -159,65 +139,33 @@ theorem OMA.solution : type_of% @Erdos1048.erdos_1048.variants.r_le_one := by
       rcases hr1.eq_or_lt with rfl | hr_lt
       · exact ediam_gt (by norm_num) (subset_closure hw) (subset_closure (mem_connectedComponentIn h0))
           (by norm_num [dist_zero_right]; exact hw1)
-      · have hnR : 0 < (L.length : ℝ) := by exact_mod_cast hnL
-        have hnC : (L.length : ℂ) ≠ 0 := by exact_mod_cast hnL.ne'
-        let c := (∑ i, a i) / (L.length : ℂ)
-        have hc : ‖c‖ ≤ r := by
-          rw [norm_div, Complex.norm_natCast, div_le_iff₀ hnR]
-          calc ‖∑ i, a i‖ ≤ ∑ i, ‖a i‖ := norm_sum_le _ _
-            _ ≤ ∑ _ : Fin L.length, r := Finset.sum_le_sum fun i _ => ha i
-            _ = r * L.length := by simp [nsmul_eq_mul, mul_comm]
-        let b (i : Fin L.length) := a i - c
-        have hb : ∑ i, b i = 0 := by
-          simp only [b, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ,
-            Fintype.card_fin, nsmul_eq_mul, c]; field_simp [hnC]; ring
-        have hvar : ∑ i, ‖b i‖ ^ 2 ≤ (L.length : ℝ) * (r ^ 2 - ‖c‖ ^ 2) := by
-          have h := sum_normSq_shift b hb (-c)
-          have hid (i : Fin L.length) : -c - b i = -a i := by dsimp [b]; abel
-          simp only [hid, Complex.normSq_eq_norm_sq, norm_neg] at h
-          have hsum : ∑ i, ‖a i‖ ^ 2 ≤ (L.length : ℝ) * r ^ 2 := by
-            calc ∑ i, ‖a i‖ ^ 2 ≤ ∑ _ : Fin L.length, r ^ 2 :=
-                Finset.sum_le_sum fun i _ => pow_le_pow_left₀ (norm_nonneg _) (ha i) 2
-              _ = _ := by simp [nsmul_eq_mul]
-          nlinarith
-        let R := Real.sqrt (1 - r ^ 2 + ‖c‖ ^ 2)
-        have hR2 : R ^ 2 = 1 - r ^ 2 + ‖c‖ ^ 2 := Real.sq_sqrt (by nlinarith [sq_nonneg ‖c‖])
-        have hrc : ‖c‖ < R :=
-          (sq_lt_sq₀ (norm_nonneg _) (Real.sqrt_nonneg _)).1 (by nlinarith [hr_lt, hr])
-        have hB : Metric.ball c R ⊆ S := fun z hz => by
-          have hdisk : ∀ u ∈ Metric.closedBall c R, ‖f.eval u‖ ≤ 1 := fun u hu => by
-            rw [Metric.mem_closedBall, dist_eq_norm] at hu
-            have huc : ‖u - c‖ ^ 2 ≤ 1 - r ^ 2 + ‖c‖ ^ 2 :=
-              hR2 ▸ pow_le_pow_left₀ (norm_nonneg _) hu 2
-            have hnrm := sum_normSq_shift b hb (u - c)
-            have hid (i : Fin L.length) : u - c - b i = u - a i := by dsimp [b]; abel
-            simp only [hid, Complex.normSq_eq_norm_sq] at hnrm
-            rw [hfEval]
-            exact norm_prod_le_one _ (by rw [hnrm]; nlinarith [mul_le_mul_of_nonneg_left huc hnR.le])
-          have hTout : f.eval '' Metric.ball c R ⊆ Metric.closedBall (0 : ℂ) 1 := by
-            rintro _ ⟨u, hu, rfl⟩
-            simpa [Metric.mem_closedBall, dist_zero_right] using hdisk u (Metric.ball_subset_closedBall hu)
-          exact norm_lt_one_of_open_sub (hmap _ Metric.isOpen_ball) hTout ⟨z, hz, rfl⟩
-        have hCK : Metric.closedBall c R ⊆ closure K :=
-          closure_ball c ((norm_nonneg c).trans_lt hrc).ne' ▸ closure_mono
-            ((convex_ball c R).isPreconnected.subset_connectedComponentIn
-              (by simpa [Metric.mem_ball, dist_zero_left] using hrc) hB)
-        have hwc : w ≠ c := by rintro rfl; linarith [hc.trans hr1]
-        have hd0 : 0 < ‖w - c‖ := norm_pos_iff.2 (sub_ne_zero.2 hwc)
-        let t := R / ‖w - c‖
-        let u := c - t • (w - c)
-        have ht : 0 ≤ t := div_nonneg (Real.sqrt_nonneg _) hd0.le
-        have hu_mem : u ∈ Metric.closedBall c R := by
-          rw [Metric.mem_closedBall, dist_eq_norm, show u - c = -(t • (w - c)) by dsimp [u]; abel,
-            norm_neg, norm_smul, Real.norm_eq_abs, abs_of_nonneg ht, div_mul_cancel₀ _ hd0.ne']
-        have hdu : dist w u = ‖w - c‖ + R := by
-          rw [dist_eq_norm, show w - u = (1 + t) • (w - c) by dsimp [u]; push_cast; ring,
-            norm_smul, Real.norm_eq_abs, abs_of_nonneg (by linarith), add_mul, one_mul,
-            div_mul_cancel₀ _ hd0.ne']
-        have hRlo : 1 - r + ‖c‖ ≤ R := (sq_le_sq₀ (by linarith [norm_nonneg c]) (Real.sqrt_nonneg _)).1
-          (by nlinarith [mul_nonneg (sub_nonneg.mpr hr1) (sub_nonneg.mpr hc)])
-        have htri : ‖w‖ ≤ ‖w - c‖ + ‖c‖ := by simpa using norm_add_le (w - c) c
-        exact ediam_gt (by linarith) (subset_closure hw) (hCK hu_mem) (by linarith)
+      · -- The zero component contains the disk of radius 1-r: every factor on
+        -- that disk has norm strictly below one.
+        have hB : Metric.ball (0 : ℂ) (1 - r) ⊆ S := by
+          intro z hz
+          have hz' : ‖z‖ < 1 - r := by simpa [Metric.mem_ball, dist_zero_right] using hz
+          change ‖f.eval z‖ < 1
+          rw [hfEval, norm_prod]
+          calc ∏ i, ‖z - a i‖ ≤ ∏ _ : Fin L.length, (‖z‖ + r) :=
+                 Finset.prod_le_prod (fun _ _ => norm_nonneg _) fun i _ =>
+                   (norm_sub_le _ _).trans (add_le_add le_rfl (ha i))
+               _ < 1 := by
+                 simpa using (pow_lt_one₀ (by positivity : 0 ≤ ‖z‖ + r)
+                   (by linarith : ‖z‖ + r < 1) hnL.ne')
+        have hCK : Metric.closedBall (0 : ℂ) (1 - r) ⊆ closure K :=
+          closure_ball (0 : ℂ) (sub_pos.mpr hr_lt).ne' ▸ closure_mono
+            ((convex_ball (0 : ℂ) (1 - r)).isPreconnected.subset_connectedComponentIn
+              (Metric.mem_ball_self (sub_pos.mpr hr_lt)) hB)
+        -- Use the boundary point in the direction opposite to w.
+        let t := (1 - r) / ‖w‖
+        have ht : 0 ≤ t := div_nonneg (sub_nonneg.mpr hr1) (norm_nonneg _)
+        have hlen : t * ‖w‖ = 1 - r := div_mul_cancel₀ _ (by linarith)
+        refine ediam_gt (x := w) (y := -(t • w)) (by linarith) (subset_closure hw) (hCK ?_) ?_
+        · simp [Metric.mem_closedBall, dist_zero_right, Real.norm_eq_abs, abs_of_nonneg ht, hlen]
+        · rw [dist_eq_norm, show w - -(t • w) = (1 + t) • w by rw [add_smul, one_smul, sub_neg_eq_add],
+              norm_smul, Real.norm_eq_abs, abs_of_nonneg (by linarith : 0 ≤ 1 + t),
+              add_mul, one_mul, hlen]
+          linarith
   · have hunit (i : Fin L.length) : ‖a i‖ = 1 := by
       apply le_antisymm ((ha i).trans hr1)
       by_contra! hlt
